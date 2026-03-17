@@ -1,0 +1,15 @@
+{
+  "name": "copy-path",
+  "title": "复制完整路径",
+  "title_en": "Copy Full Path",
+  "version": "1.0.0",
+  "author": "built-in",
+  "context": {
+    "targets": ["file", "folder"],
+    "extensions": ["*"]
+  },
+  "action": {
+    "type": "built-in",
+    "handler": "CopyPath"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "file-hash",
+  "title": "查看文件校验值",
+  "title_en": "File Hash",
+  "version": "1.0.0",
+  "author": "built-in",
+  "context": {
+    "targets": ["file"],
+    "extensions": ["*"]
+  },
+  "action": {
+    "type": "built-in",
+    "handler": "FileHash"
+  }
+}

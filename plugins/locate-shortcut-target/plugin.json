@@ -1,0 +1,15 @@
+{
+  "name": "locate-shortcut-target",
+  "title": "定位快捷方式目标",
+  "title_en": "Locate Shortcut Target",
+  "version": "1.0.0",
+  "author": "built-in",
+  "context": {
+    "targets": ["file"],
+    "extensions": [".lnk"]
+  },
+  "action": {
+    "type": "built-in",
+    "handler": "LocateShortcutTarget"
+  }
+}

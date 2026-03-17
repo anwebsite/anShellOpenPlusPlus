@@ -1,0 +1,15 @@
+{
+  "name": "unregister-dll",
+  "title": "注销 DLL",
+  "title_en": "Unregister DLL",
+  "version": "1.0.0",
+  "author": "built-in",
+  "context": {
+    "targets": ["file"],
+    "extensions": [".dll", ".ocx"]
+  },
+  "action": {
+    "type": "built-in",
+    "handler": "UnregisterDll"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "run-with-args",
+  "title": "带参数运行",
+  "title_en": "Run with Arguments",
+  "version": "1.0.0",
+  "author": "built-in",
+  "context": {
+    "targets": ["file"],
+    "extensions": ["*"]
+  },
+  "action": {
+    "type": "built-in",
+    "handler": "RunWithArgs"
+  }
+}

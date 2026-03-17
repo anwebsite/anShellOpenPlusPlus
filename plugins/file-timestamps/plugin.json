@@ -1,0 +1,15 @@
+{
+  "name": "file-timestamps",
+  "title": "修改文件时间",
+  "title_en": "File Timestamps",
+  "version": "1.0.0",
+  "author": "built-in",
+  "context": {
+    "targets": ["file", "folder"],
+    "extensions": ["*"]
+  },
+  "action": {
+    "type": "built-in",
+    "handler": "FileTimestamp"
+  }
+}

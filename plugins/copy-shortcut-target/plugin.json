@@ -1,0 +1,15 @@
+{
+  "name": "copy-shortcut-target",
+  "title": "复制快捷方式目标",
+  "title_en": "Copy Shortcut Target",
+  "version": "1.0.0",
+  "author": "built-in",
+  "context": {
+    "targets": ["file"],
+    "extensions": [".lnk"]
+  },
+  "action": {
+    "type": "built-in",
+    "handler": "CopyShortcutTarget"
+  }
+}

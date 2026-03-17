@@ -1,0 +1,15 @@
+{
+  "name": "copy-short-path",
+  "title": "复制短路径",
+  "title_en": "Copy Short Path",
+  "version": "1.0.0",
+  "author": "built-in",
+  "context": {
+    "targets": ["file", "folder"],
+    "extensions": ["*"]
+  },
+  "action": {
+    "type": "built-in",
+    "handler": "CopyShortPath"
+  }
+}

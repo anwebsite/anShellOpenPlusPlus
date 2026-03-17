@@ -1,0 +1,18 @@
+# Build output
+bin/
+obj/
+
+# IDE
+.vs/
+*.user
+*.suo
+
+# OS
+Thumbs.db
+Desktop.ini
+
+# Config generated at runtime
+src/AnShellOpenPP/bin/
+src/AnShellOpenPP/obj/
+config.json
+uninstall.cmd

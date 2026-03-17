@@ -1,0 +1,15 @@
+{
+  "name": "file-attributes",
+  "title": "修改文件属性",
+  "title_en": "File Attributes",
+  "version": "1.0.0",
+  "author": "built-in",
+  "context": {
+    "targets": ["file", "folder"],
+    "extensions": ["*"]
+  },
+  "action": {
+    "type": "built-in",
+    "handler": "FileAttribute"
+  }
+}
