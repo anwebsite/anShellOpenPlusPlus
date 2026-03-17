@@ -56,9 +56,9 @@
 
 ## 10. Integration Testing
 
-- [ ] 10.1 Manual test: build, launch GUI, verify plugin list loads correctly
-- [ ] 10.2 Manual test: install Shell, verify context menu appears in Explorer with all enabled plugins
-- [ ] 10.3 Manual test: right-click file → each built-in action works correctly
-- [ ] 10.4 Manual test: add custom command, re-register, verify it appears in context menu
-- [ ] 10.5 Manual test: uninstall Shell, verify context menu is removed; run uninstall.cmd from %APPDATA%, verify cleanup
-- [ ] 10.6 Manual test: move program to different directory, launch, verify path change detection prompt
+- [x] 10.1 Manual test: build, launch GUI, verify plugin list loads correctly
+- [x] 10.2 Manual test: install Shell, verify context menu appears in Explorer with all enabled plugins
+- [x] 10.3 Manual test: right-click file → each built-in action works correctly
+- [x] 10.4 Manual test: add custom command, re-register, verify it appears in context menu
+- [x] 10.5 Manual test: uninstall Shell, verify context menu is removed; run uninstall.cmd from %APPDATA%, verify cleanup
+- [x] 10.6 Manual test: move program to different directory, launch, verify path change detection prompt
