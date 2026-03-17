@@ -11,6 +11,8 @@ namespace AnShellOpenPP.Core
         public List<string> PluginOrder { get; set; } = new List<string>();
         public List<string> DisabledPlugins { get; set; } = new List<string>();
         public string Language { get; set; }
+        public bool ConfirmReregister { get; set; } = false;
+        public bool EnableLog { get; set; } = false;
 
         [JsonIgnore]
         private string _filePath;

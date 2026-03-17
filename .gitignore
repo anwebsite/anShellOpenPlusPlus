@@ -16,3 +16,5 @@ src/AnShellOpenPP/bin/
 src/AnShellOpenPP/obj/
 config.json
 uninstall.cmd
+*.lnk
+release/

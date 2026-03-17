@@ -20,6 +20,11 @@ namespace AnShellOpenPP
             AppConfig.Load();
             Lang.Init(AppConfig.Instance.Language);
 
+            Core.Logger.Log("========================================");
+            Core.Logger.Log($"Program started, args=[{string.Join(", ", args)}]");
+            Core.Logger.Log($"ExePath={System.Reflection.Assembly.GetExecutingAssembly().Location}");
+            Core.Logger.Log($"RegisteredPath={AppConfig.Instance.RegisteredPath}");
+
             // Parse command line arguments
             string execAction = null;
             string targetPath = null;

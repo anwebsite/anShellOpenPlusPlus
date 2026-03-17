@@ -74,5 +74,7 @@
   "msg_run_with_args_title": "Run with Arguments",
   "title_edit_command": "Edit Command",
   "title_add_command": "Add Command",
-  "title_main_window": "An Shell Open++ - Settings"
+  "title_main_window": "An Shell Open++ - Settings",
+  "label_confirm_reregister": "Confirm before re-register",
+  "label_enable_log": "Enable log"
 }

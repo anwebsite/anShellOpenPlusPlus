@@ -26,8 +26,8 @@ namespace AnShellOpenPP.Shell
                 var menuPath = $@"{root}\{MenuKey}";
                 using (var key = Registry.CurrentUser.CreateSubKey(menuPath))
                 {
-                    key.SetValue("", Lang.Get("menu_parent_title"));
-                    key.SetValue("Icon", $"\"{exePath}\",0");
+                    key.SetValue("MUIVerb", Lang.Get("menu_parent_title"));
+                    key.SetValue("Icon", exePath);
                     key.SetValue("SubCommands", "");
                 }
 

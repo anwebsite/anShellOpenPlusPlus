@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:*)",
+      "Bash(openspec *)",
+      "Bash(openspec new:*)",
+      "Bash(openspec status:*)",
+      "Bash(openspec instructions:*)",
+      "Bash(which dotnet:*)",
+      "Bash(dotnet:*)",
+      "Bash(cd:*)",
+      "Bash(reg query:*)",
+      "Bash(powershell -Command \"Get-ItemProperty 'HKCU:\\\\\\\\Software\\\\\\\\Classes\\\\\\\\*\\\\\\\\shell\\\\\\\\AnShellOpenPP\\\\\\\\shell\\\\\\\\000_copy-path\\\\\\\\command'\" 2>&1)",
+      "Bash(powershell -NoProfile -Command \"Remove-Item -Path 'HKCU:\\\\\\\\Software\\\\\\\\Classes\\\\\\\\*\\\\\\\\shell\\\\\\\\AnShellOpenPP' -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item -Path 'HKCU:\\\\\\\\Software\\\\\\\\Classes\\\\\\\\Directory\\\\\\\\shell\\\\\\\\AnShellOpenPP' -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item -Path 'HKCU:\\\\\\\\Software\\\\\\\\Classes\\\\\\\\Directory\\\\\\\\Background\\\\\\\\shell\\\\\\\\AnShellOpenPP' -Recurse -Force -ErrorAction SilentlyContinue; Write-Host 'Cleaned'\")"
+    ]
+  }
+}

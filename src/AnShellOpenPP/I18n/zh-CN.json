@@ -74,5 +74,7 @@
   "msg_run_with_args_title": "带参数运行",
   "title_edit_command": "编辑命令",
   "title_add_command": "添加命令",
-  "title_main_window": "An Shell Open++ - 设置"
+  "title_main_window": "An Shell Open++ - 设置",
+  "label_confirm_reregister": "修改后需确认再注册",
+  "label_enable_log": "启用日志"
 }
