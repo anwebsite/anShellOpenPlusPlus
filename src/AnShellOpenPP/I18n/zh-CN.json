@@ -76,5 +76,8 @@
   "title_add_command": "添加命令",
   "title_main_window": "An Shell Open++ - 设置",
   "label_confirm_reregister": "修改后需确认再注册",
-  "label_enable_log": "启用日志"
+  "label_enable_log": "启用日志",
+  "menu_open_settings": "打开 An Shell Open++",
+  "msg_not_shortcut": "所选文件不是快捷方式(.lnk)，无法解析目标。",
+  "msg_shortcut_no_target": "无法解析快捷方式目标。"
 }

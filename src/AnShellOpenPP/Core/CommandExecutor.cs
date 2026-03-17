@@ -17,6 +17,7 @@ namespace AnShellOpenPP.Core
 
         public int Execute(string pluginName, string targetPath)
         {
+            Logger.Log($"CommandExecutor.Execute: plugin={pluginName}, targetPath={targetPath}");
             var plugin = _pluginManager.GetPlugin(pluginName);
             if (plugin == null)
             {

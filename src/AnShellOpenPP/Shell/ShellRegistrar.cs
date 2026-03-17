@@ -17,13 +17,38 @@ namespace AnShellOpenPP.Shell
             @"Software\Classes\Directory\Background\shell"
         };
 
+        // .lnk-specific plugins register here to receive the .lnk path (not resolved target)
+        private const string LnkRoot = @"Software\Classes\lnkfile\shell";
+
+        private static bool IsLnkOnlyPlugin(PluginInfo plugin)
+        {
+            if (plugin.Context?.Extensions == null) return false;
+            return plugin.Context.Extensions.Count == 1
+                && plugin.Context.Extensions[0].Equals(".lnk", StringComparison.OrdinalIgnoreCase);
+        }
+
         public void Install(IEnumerable<PluginInfo> plugins, string exePath)
         {
             var pluginList = plugins.ToList();
+            var generalPlugins = pluginList.Where(p => !IsLnkOnlyPlugin(p)).ToList();
+            var lnkPlugins = pluginList.Where(p => IsLnkOnlyPlugin(p)).ToList();
 
+            Logger.Log($"Install: total={pluginList.Count}, general={generalPlugins.Count}, lnk={lnkPlugins.Count}");
+            foreach (var p in pluginList)
+            {
+                var exts = p.Context?.Extensions != null ? string.Join(",", p.Context.Extensions) : "null";
+                Logger.Log($"  plugin={p.Name}, extensions=[{exts}], isLnkOnly={IsLnkOnlyPlugin(p)}");
+            }
+
+            // Register general plugins under *\shell, Directory\shell, Directory\Background\shell
             foreach (var root in RegistryRoots)
             {
                 var menuPath = $@"{root}\{MenuKey}";
+
+                // Clean up old entries first
+                try { Registry.CurrentUser.DeleteSubKeyTree(menuPath, false); }
+                catch { }
+
                 using (var key = Registry.CurrentUser.CreateSubKey(menuPath))
                 {
                     key.SetValue("MUIVerb", Lang.Get("menu_parent_title"));
@@ -31,25 +56,21 @@ namespace AnShellOpenPP.Shell
                     key.SetValue("SubCommands", "");
                 }
 
-                // Create sub-commands
                 var shellPath = $@"{menuPath}\shell";
-                for (int i = 0; i < pluginList.Count; i++)
+                for (int i = 0; i < generalPlugins.Count; i++)
                 {
-                    var plugin = pluginList[i];
+                    var plugin = generalPlugins[i];
                     var subKey = $"{i:D3}_{plugin.Name}";
                     var subPath = $@"{shellPath}\{subKey}";
 
                     using (var key = Registry.CurrentUser.CreateSubKey(subPath))
                     {
                         key.SetValue("", plugin.GetLocalizedTitle());
-
-                        // Set icon if available
                         var iconPath = GetPluginIconPath(plugin, exePath);
                         if (!string.IsNullOrEmpty(iconPath))
                             key.SetValue("Icon", iconPath);
                     }
 
-                    // Determine the path variable based on registry root
                     var pathVar = root.Contains("Background") ? "%V" : "%1";
                     if (root.Contains("Directory") && !root.Contains("Background"))
                         pathVar = "%1";
@@ -60,9 +81,79 @@ namespace AnShellOpenPP.Shell
                         key.SetValue("", $"\"{exePath}\" --exec {plugin.Name} --path \"{pathVar}\"");
                     }
                 }
+
+                // Separator + "Open An Shell Open++"
+                var openIdx = generalPlugins.Count;
+                var openSettingsPath = $@"{shellPath}\{openIdx:D3}_open-settings";
+                using (var key = Registry.CurrentUser.CreateSubKey(openSettingsPath))
+                {
+                    key.SetValue("", Lang.Get("menu_open_settings"));
+                    key.SetValue("Icon", exePath);
+                    key.SetValue("CommandFlags", 0x20, RegistryValueKind.DWord);
+                }
+                using (var key = Registry.CurrentUser.CreateSubKey($@"{openSettingsPath}\command"))
+                {
+                    key.SetValue("", $"\"{exePath}\"");
+                }
             }
 
-            // Save registered path
+            // Register under lnkfile\shell: all general plugins + .lnk-specific plugins
+            CleanupStaleLnkEntries();
+
+            var lnkAllPlugins = new List<PluginInfo>();
+            lnkAllPlugins.AddRange(generalPlugins);
+            lnkAllPlugins.AddRange(lnkPlugins);
+
+            {
+                var lnkMenuPath = $@"{LnkRoot}\{MenuKey}";
+                try { Registry.CurrentUser.DeleteSubKeyTree(lnkMenuPath, false); }
+                catch { }
+
+                using (var key = Registry.CurrentUser.CreateSubKey(lnkMenuPath))
+                {
+                    key.SetValue("MUIVerb", Lang.Get("menu_parent_title"));
+                    key.SetValue("Icon", exePath);
+                    key.SetValue("SubCommands", "");
+                }
+
+                var lnkShellPath = $@"{lnkMenuPath}\shell";
+                for (int i = 0; i < lnkAllPlugins.Count; i++)
+                {
+                    var plugin = lnkAllPlugins[i];
+                    var subKey = $"{i:D3}_{plugin.Name}";
+                    var subPath = $@"{lnkShellPath}\{subKey}";
+
+                    using (var key = Registry.CurrentUser.CreateSubKey(subPath))
+                    {
+                        key.SetValue("", plugin.GetLocalizedTitle());
+                        var iconPath = GetPluginIconPath(plugin, exePath);
+                        if (!string.IsNullOrEmpty(iconPath))
+                            key.SetValue("Icon", iconPath);
+
+                        // Add separator before first .lnk plugin
+                        if (lnkPlugins.Count > 0 && plugin == lnkPlugins[0])
+                            key.SetValue("CommandFlags", 0x20, RegistryValueKind.DWord);
+                    }
+                    using (var key = Registry.CurrentUser.CreateSubKey($@"{subPath}\command"))
+                    {
+                        key.SetValue("", $"\"{exePath}\" --exec {plugin.Name} --path \"%1\"");
+                    }
+                }
+
+                // Separator + "Open An Shell Open++"
+                var lnkOpenPath = $@"{lnkShellPath}\{lnkAllPlugins.Count:D3}_open-settings";
+                using (var key = Registry.CurrentUser.CreateSubKey(lnkOpenPath))
+                {
+                    key.SetValue("", Lang.Get("menu_open_settings"));
+                    key.SetValue("Icon", exePath);
+                    key.SetValue("CommandFlags", 0x20, RegistryValueKind.DWord);
+                }
+                using (var key = Registry.CurrentUser.CreateSubKey($@"{lnkOpenPath}\command"))
+                {
+                    key.SetValue("", $"\"{exePath}\"");
+                }
+            }
+
             AppConfig.Instance.RegisteredPath = exePath;
             AppConfig.Instance.Save();
         }
@@ -72,15 +163,38 @@ namespace AnShellOpenPP.Shell
             foreach (var root in RegistryRoots)
             {
                 var menuPath = $@"{root}\{MenuKey}";
-                try
-                {
-                    Registry.CurrentUser.DeleteSubKeyTree(menuPath, false);
-                }
+                try { Registry.CurrentUser.DeleteSubKeyTree(menuPath, false); }
                 catch { }
             }
 
+            // Clean up lnkfile cascading menu
+            try { Registry.CurrentUser.DeleteSubKeyTree($@"{LnkRoot}\{MenuKey}", false); }
+            catch { }
+            // Clean up any stale standalone entries
+            CleanupStaleLnkEntries();
+
             AppConfig.Instance.RegisteredPath = null;
             AppConfig.Instance.Save();
+        }
+
+        private void CleanupStaleLnkEntries()
+        {
+            try
+            {
+                using (var lnkShell = Registry.CurrentUser.OpenSubKey(LnkRoot))
+                {
+                    if (lnkShell == null) return;
+                    foreach (var name in lnkShell.GetSubKeyNames())
+                    {
+                        if (name.StartsWith(MenuKey + "_"))
+                        {
+                            try { Registry.CurrentUser.DeleteSubKeyTree($@"{LnkRoot}\{name}", false); }
+                            catch { }
+                        }
+                    }
+                }
+            }
+            catch { }
         }
 
         public bool IsInstalled()

@@ -16,7 +16,7 @@ namespace AnShellOpenPP.Actions
             var sb = new StringBuilder(260);
             var result = GetShortPathName(targetPath, sb, sb.Capacity);
             var shortPath = result > 0 ? sb.ToString() : targetPath;
-            Clipboard.SetText(shortPath);
+            Clipboard.SetDataObject(shortPath, true);
         }
     }
 }

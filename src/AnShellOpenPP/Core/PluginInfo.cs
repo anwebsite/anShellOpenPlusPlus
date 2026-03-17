@@ -46,10 +46,10 @@ namespace AnShellOpenPP.Core
 
     public class PluginContext
     {
-        [JsonProperty("targets")]
+        [JsonProperty("targets", ObjectCreationHandling = ObjectCreationHandling.Replace)]
         public List<string> Targets { get; set; } = new List<string> { "file", "folder" };
 
-        [JsonProperty("extensions")]
+        [JsonProperty("extensions", ObjectCreationHandling = ObjectCreationHandling.Replace)]
         public List<string> Extensions { get; set; } = new List<string> { "*" };
     }
 

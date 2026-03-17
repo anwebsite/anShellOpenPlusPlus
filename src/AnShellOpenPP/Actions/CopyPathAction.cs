@@ -7,7 +7,7 @@ namespace AnShellOpenPP.Actions
         public void Execute(string targetPath)
         {
             if (!string.IsNullOrEmpty(targetPath))
-                Clipboard.SetText(targetPath);
+                Clipboard.SetDataObject(targetPath, true);
         }
     }
 }

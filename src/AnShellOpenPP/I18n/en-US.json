@@ -76,5 +76,8 @@
   "title_add_command": "Add Command",
   "title_main_window": "An Shell Open++ - Settings",
   "label_confirm_reregister": "Confirm before re-register",
-  "label_enable_log": "Enable log"
+  "label_enable_log": "Enable log",
+  "menu_open_settings": "Open An Shell Open++",
+  "msg_not_shortcut": "Selected file is not a shortcut (.lnk).",
+  "msg_shortcut_no_target": "Cannot resolve shortcut target."
 }
