@@ -71,14 +71,13 @@ namespace AnShellOpenPP.Shell
                             key.SetValue("Icon", iconPath);
                     }
 
-                    var pathVar = root.Contains("Background") ? "%V" : "%1";
-                    if (root.Contains("Directory") && !root.Contains("Background"))
-                        pathVar = "%1";
-
                     var commandPath = $@"{subPath}\command";
                     using (var key = Registry.CurrentUser.CreateSubKey(commandPath))
                     {
-                        key.SetValue("", $"\"{exePath}\" --exec {plugin.Name} --path \"{pathVar}\"");
+                        // Don't quote the path variable - Shell will handle quoting automatically
+                        // Using %V for background, %L for files/folders (long path format)
+                        string pathVar = root.Contains("Background") ? "%V" : "%L";
+                        key.SetValue("", $"\"{exePath}\" --exec {plugin.Name} --path {pathVar}");
                     }
                 }
 
@@ -136,7 +135,7 @@ namespace AnShellOpenPP.Shell
                     }
                     using (var key = Registry.CurrentUser.CreateSubKey($@"{subPath}\command"))
                     {
-                        key.SetValue("", $"\"{exePath}\" --exec {plugin.Name} --path \"%1\"");
+                        key.SetValue("", $"\"{exePath}\" --exec {plugin.Name} --path %L");
                     }
                 }
 

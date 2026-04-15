@@ -13,6 +13,12 @@ namespace AnShellOpenPP.Actions
 
             if (string.IsNullOrEmpty(dir)) return;
 
+            // Fix for root directory paths like "D:\"
+            // When passed as -d "D:\", the trailing \" is interpreted as escaped quote
+            // Solution: remove trailing backslash, use "D:" instead of "D:\"
+            bool isRootDir = dir.Length == 3 && dir[1] == ':' && (dir[2] == '\\' || dir[2] == '/');
+            string terminalDir = isRootDir ? dir.Substring(0, 2) : dir; // "D:\" -> "D:"
+
             // Check for Windows Terminal
             var wtPath = FindWindowsTerminal();
             if (wtPath != null)
@@ -20,7 +26,7 @@ namespace AnShellOpenPP.Actions
                 Process.Start(new ProcessStartInfo
                 {
                     FileName = wtPath,
-                    Arguments = $"-d \"{dir}\"",
+                    Arguments = $"-d \"{terminalDir}\"",
                     UseShellExecute = false
                 });
             }
