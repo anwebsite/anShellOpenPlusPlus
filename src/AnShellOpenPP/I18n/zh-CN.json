@@ -79,5 +79,7 @@
   "label_enable_log": "启用日志",
   "menu_open_settings": "打开 An Shell Open++",
   "msg_not_shortcut": "所选文件不是快捷方式(.lnk)，无法解析目标。",
-  "msg_shortcut_no_target": "无法解析快捷方式目标。"
+  "msg_shortcut_no_target": "无法解析快捷方式目标。",
+  "msg_powershell_not_found": "系统未安装 PowerShell。",
+  "msg_wsl_not_found": "系统未安装 WSL (Windows Subsystem for Linux)。"
 }

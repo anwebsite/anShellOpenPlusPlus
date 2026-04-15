@@ -1,0 +1,15 @@
+{
+  "name": "open-powershell",
+  "title": "在此处打开PowerShell",
+  "title_en": "Open PowerShell Here",
+  "version": "1.0.0",
+  "author": "built-in",
+  "context": {
+    "targets": ["folder"],
+    "extensions": ["*"]
+  },
+  "action": {
+    "type": "built-in",
+    "handler": "OpenPowerShell"
+  }
+}

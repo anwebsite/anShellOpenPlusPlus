@@ -1,0 +1,15 @@
+{
+  "name": "open-wsl",
+  "title": "在此处打开WSL",
+  "title_en": "Open WSL Here",
+  "version": "1.0.0",
+  "author": "built-in",
+  "context": {
+    "targets": ["folder"],
+    "extensions": ["*"]
+  },
+  "action": {
+    "type": "built-in",
+    "handler": "OpenWsl"
+  }
+}

@@ -79,5 +79,7 @@
   "label_enable_log": "Enable log",
   "menu_open_settings": "Open An Shell Open++",
   "msg_not_shortcut": "Selected file is not a shortcut (.lnk).",
-  "msg_shortcut_no_target": "Cannot resolve shortcut target."
+  "msg_shortcut_no_target": "Cannot resolve shortcut target.",
+  "msg_powershell_not_found": "PowerShell is not installed on this system.",
+  "msg_wsl_not_found": "WSL (Windows Subsystem for Linux) is not installed on this system."
 }

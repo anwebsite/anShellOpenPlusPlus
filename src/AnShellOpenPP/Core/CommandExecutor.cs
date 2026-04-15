@@ -73,6 +73,9 @@ namespace AnShellOpenPP.Core
                 case "FileTimestamp": action = new FileTimestampAction(); break;
                 case "CopyShortcutTarget": action = new CopyShortcutTargetAction(); break;
                 case "LocateShortcutTarget": action = new LocateShortcutTargetAction(); break;
+                case "OpenCmd": action = new OpenCmdAction(); break;
+                case "OpenPowerShell": action = new OpenPowerShellAction(); break;
+                case "OpenWsl": action = new OpenWslAction(); break;
                 default:
                     MessageBox.Show(
                         $"Unknown handler: {handler}",
